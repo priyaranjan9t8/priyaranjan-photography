@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Priyaranjan Photography — nature, landscapes and moments captured by PRIYARANJAN HESSA.">
+<title>Priyaranjan Photography | PRIYARANJAN HESSA</title>
+<style>
+:root{--bg:#080b12;--muted:#aab4c4;--white:#f6f8fb;--accent:#b7f3d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 80% 10%,#234d4733,transparent 32%),radial-gradient(circle at 10% 45%,#384c7330,transparent 35%);z-index:-1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;position:absolute;top:0;width:100%;z-index:5}
+.logo{font-weight:800;letter-spacing:1.5px}.logo span{color:var(--accent)}nav a{color:#dce4ed;text-decoration:none;margin-left:24px;font-size:13px}
+.hero{min-height:92vh;display:grid;place-items:center;padding:120px 7% 70px;position:relative;perspective:1000px;text-align:center}
+.hero-card{max-width:900px;transform-style:preserve-3d;transition:transform .18s ease-out}
+.eyebrow{color:var(--accent);letter-spacing:4px;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(48px,9vw,105px);line-height:.98;letter-spacing:-5px;margin:22px 0}
+h1 em{font-family:Georgia,serif;font-weight:400;color:var(--accent)}
+.hero p{max-width:570px;margin:0 auto;color:var(--muted);line-height:1.8}
+.cta{display:inline-block;margin-top:30px;padding:14px 23px;border-radius:30px;background:var(--accent);color:#07120e;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 12px 45px #8df0bf30;transition:.25s}
+.cta:hover{transform:translateY(-4px) scale(1.03)}
+.orb{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(1px);opacity:.22;background:linear-gradient(135deg,#b7f3d0,#487c9a);right:10%;top:25%;animation:float 7s ease-in-out infinite;box-shadow:inset -25px -25px 50px #0008,0 0 90px #6ce6ad55}
+@keyframes float{50%{transform:translateY(-28px) rotate(15deg)}}
+section{padding:80px 7%}.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.kicker{color:var(--accent);font-size:11px;letter-spacing:3px;text-transform:uppercase}
+h2{font-size:clamp(30px,5vw,52px);margin:10px 0 0;letter-spacing:-2px}
+.note{color:var(--muted);font-size:13px;line-height:1.7;max-width:420px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.photo{min-height:300px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(145deg,#1c3541,#657d76 48%,#17212d);transform-style:preserve-3d;transition:transform .25s,box-shadow .25s;box-shadow:0 14px 35px #0005;cursor:pointer}
+.photo:nth-child(2){background:linear-gradient(145deg,#253d5a,#b27e5c 52%,#151c2a)}.photo:nth-child(3){background:linear-gradient(145deg,#102d35,#568b78 50%,#1a2731)}.photo:nth-child(4){background:linear-gradient(145deg,#29364d,#b5a17c 52%,#202a36)}.photo:nth-child(5){background:linear-gradient(145deg,#172a36,#477d91 50%,#17202a)}.photo:nth-child(6){background:linear-gradient(145deg,#332d42,#b67e5e 50%,#17212d)}
+.photo:before{content:"YOUR PHOTO GOES HERE";position:absolute;inset:0;display:grid;place-items:center;color:#ffffff99;letter-spacing:3px;font-size:10px;background:linear-gradient(0deg,#05080caa,transparent 60%)}
+.photo:hover{transform:perspective(700px) rotateY(5deg) rotateX(3deg) translateY(-7px);box-shadow:0 25px 50px #0009}.photo span{position:absolute;bottom:20px;left:20px;font-weight:700}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-art{height:330px;border-radius:24px;background:radial-gradient(circle at 60% 35%,#b7f3d055,transparent 30%),linear-gradient(140deg,#203d43,#101722 70%);display:grid;place-items:center;transform:rotateY(-8deg);box-shadow:20px 25px 60px #0007}
+.camera{font-size:100px;filter:drop-shadow(0 20px 20px #0008)}
+.about p{color:var(--muted);line-height:1.9}
+.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.socials a{color:var(--accent);border:1px solid #b7f3d055;border-radius:30px;padding:11px 16px;text-decoration:none;font-size:13px;transition:.2s}.socials a:hover{background:#b7f3d018;transform:translateY(-3px)}
+footer{padding:35px 7%;border-top:1px solid #ffffff18;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}
+#viewer{display:none;position:fixed;inset:0;background:#020409ed;z-index:10;place-items:center;padding:25px}#viewer.open{display:grid}#viewer button{position:absolute;right:25px;top:20px;background:none;border:1px solid #ffffff66;color:white;border-radius:30px;padding:10px 16px}#viewer p{color:#cbd5e1}
+@media(max-width:750px){nav{padding:18px 5%}nav a{margin-left:10px;font-size:11px}.hero{min-height:82vh}.orb{width:130px;height:130px;right:2%;top:20%}.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo{min-height:220px}.about{grid-template-columns:1fr}.about-art{height:240px}section{padding:60px 5%}.section-top{display:block}.note{margin-top:15px}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr}.photo{min-height:250px}h1{letter-spacing:-3px}nav a{margin-left:7px;font-size:10px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">PRIYARANJAN <span>PHOTOGRAPHY.</span></div><div><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="home"><div class="orb"></div><div class="hero-card" id="heroCard"><div class="eyebrow">Photography • Nature • Landscapes</div><h1>See the world<br><em>through my lens.</em></h1><p>Welcome to Priyaranjan Photography — a visual collection of nature, landscapes, travel moments and the little details that make life beautiful.</p><a class="cta" href="#gallery">EXPLORE MY PHOTOS ↓</a></div></header>
+<section id="gallery"><div class="section-top"><div><div class="kicker">Selected moments</div><h2>My Photography</h2></div><p class="note">A collection of moments captured by PRIYARANJAN HESSA. Your own photographs can be added to these gallery spaces.</p></div>
+<div class="gallery">
+<div class="photo" tabindex="0" onclick="openViewer('Nature & Greenery')"><span>Nature & Greenery</span></div><div class="photo" tabindex="0" onclick="openViewer('Golden Landscapes')"><span>Golden Landscapes</span></div><div class="photo" tabindex="0" onclick="openViewer('Forest Stories')"><span>Forest Stories</span></div><div class="photo" tabindex="0" onclick="openViewer('Mountain Views')"><span>Mountain Views</span></div><div class="photo" tabindex="0" onclick="openViewer('Water & Reflections')"><span>Water & Reflections</span></div><div class="photo" tabindex="0" onclick="openViewer('Travel Moments')"><span>Travel Moments</span></div>
+</div></section>
+<section id="about"><div class="about"><div class="about-art"><div class="camera">📷</div></div><div><div class="kicker">Behind the camera</div><h2>About Me</h2><p>Hello! I'm <strong>PRIYARANJAN HESSA</strong>, the creator of Priyaranjan Photography. I love capturing nature, landscapes and everyday beauty through my lens. This website is where I share the moments, places and stories I discover.</p><p>Follow my photography journey and explore more of my creative work on social media.</p><div class="socials"><a href="https://www.instagram.com/9in_t_8it/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@Priyaranjan_hessa" target="_blank" rel="noopener">YouTube ↗</a></div></div></div></section>
+<section id="contact"><div class="kicker">Let's connect</div><h2>Stay connected.</h2><p class="note">For photography conversations, collaborations or enquiries, connect with me on Instagram or YouTube.</p><div class="socials"><a href="https://www.instagram.com/9in_t_8it/" target="_blank" rel="noopener">Instagram: @9in_t_8it ↗</a><a href="https://www.youtube.com/@Priyaranjan_hessa" target="_blank" rel="noopener">YouTube: @Priyaranjan_hessa ↗</a></div></section>
+<footer><span>© 2026 Priyaranjan Photography</span><span>Created by PRIYARANJAN HESSA · Made with creativity & light.</span></footer>
+<div id="viewer"><button onclick="closeViewer()">CLOSE ✕</button><div><h2 id="viewerTitle">Gallery</h2><p>Add your original image files to replace the gallery placeholders.</p></div></div>
+<script>
+const card=document.getElementById('heroCard');
+document.addEventListener('pointermove',e=>{if(innerWidth<700)return;const x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*-8;card.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`});
+function openViewer(title){document.getElementById('viewerTitle').textContent=title;document.getElementById('viewer').classList.add('open')}
+function closeViewer(){document.getElementById('viewer').classList.remove('open')}
+</script>
+</body></html>
