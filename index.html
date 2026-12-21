@@ -31,12 +31,10 @@ section{padding:70px 7%}
 h2{font-size:clamp(30px,5vw,50px);letter-spacing:-1.5px;margin:8px 0}
 .muted{color:var(--muted);font-size:13px;line-height:1.7;max-width:430px}
 
-/* Category Filter Buttons */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
 .filter-btn{background:#101722;color:var(--muted);border:1px solid #ffffff22;padding:9px 18px;border-radius:25px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
 .filter-btn.active,.filter-btn:hover{background:var(--mint);color:#07120e;border-color:var(--mint)}
 
-/* Gallery Grid */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .photo-card{position:relative;display:block;padding:0;border:0;text-align:left;background:#111a25;color:var(--text);border-radius:18px;overflow:hidden;cursor:pointer;min-height:280px;box-shadow:0 15px 35px #0006;transition:transform .25s,box-shadow .25s}
 .photo-card.hide{display:none}
@@ -49,7 +47,6 @@ h2{font-size:clamp(30px,5vw,50px);letter-spacing:-1.5px;margin:8px 0}
 .photo-caption strong{font-size:17px;color:#ffffff}
 .photo-caption span{font-size:12px;color:#d0dae6;line-height:1.4}
 
-/* About & Contact */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
 .about-art{min-height:280px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#b7f3d044,transparent 35%),linear-gradient(140deg,#203d43,#101722);display:grid;place-items:center;box-shadow:20px 25px 60px #0007}
 .camera{font-size:90px;filter:drop-shadow(0 20px 20px #0008)}
@@ -62,7 +59,6 @@ h2{font-size:clamp(30px,5vw,50px);letter-spacing:-1.5px;margin:8px 0}
 
 footer{padding:30px 7%;border-top:1px solid #ffffff1c;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
 
-/* Full Screen Lightbox */
 #lightbox{display:none;position:fixed;inset:0;background:#020409f5;z-index:20;padding:20px;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #lightbox.open{display:flex}
 #lightbox img{max-width:94vw;max-height:70vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 50px #000}
@@ -116,7 +112,6 @@ footer{padding:30px 7%;border-top:1px solid #ffffff1c;color:var(--muted);display
     <p class="muted">Category chunein ya kisi bhi photo par tap karke Full Screen mein dekhein aur download karein.</p>
   </div>
 
-  <!-- Category Buttons -->
   <div class="filters">
     <button class="filter-btn active" data-filter="all">All</button>
     <button class="filter-btn" data-filter="nature">Nature</button>
@@ -125,7 +120,6 @@ footer{padding:30px 7%;border-top:1px solid #ffffff1c;color:var(--muted);display
     <button class="filter-btn" data-filter="night">Night Photography</button>
   </div>
 
-  <!-- Photo Cards -->
   <div class="gallery" id="galleryGrid">
     <button class="photo-card" type="button" data-category="night" data-title="Ferris Wheel Lights" data-desc="Colorful blue and orange lights shining against the dark night sky.">
       <img src="3a1f0bcd-641b-4b16-894e-83ebb2875b8c-1_all_151.jpg" alt="Ferris Wheel Lights" loading="lazy">
@@ -181,7 +175,7 @@ footer{padding:30px 7%;border-top:1px solid #ffffff1c;color:var(--muted);display
     <h2>PRIYARANJAN HESSA</h2>
     <p>Main nature, wildlife, macro aur night photography ke zariye chhote-chhote khoobsurat palon ko capture karta hoon. Yeh gallery mere camera roll ke chuninda lamhon ka collection hai.</p>
     <div id="contact" class="socials">
-      <a class="wa-btn" href="https://wa.me/919608391706?text=Hi%20Priyaranjan,%20maine%20aapki%20photography%20website%20dekhi!" target="_blank" rel="noopener">WhatsApp Contact</a>
+      <a class="wa-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Priyaranjan,%20maine%20aapki%20photography%20website%20dekhi!" target="_blank" rel="noopener">WhatsApp Contact</a>
       <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
     </div>
@@ -193,7 +187,6 @@ footer{padding:30px 7%;border-top:1px solid #ffffff1c;color:var(--muted);display
   <span>Built with GitHub Pages</span>
 </footer>
 
-<!-- Full Screen Viewer -->
 <div id="lightbox">
   <button class="lb-btn lb-close" id="closeLb" type="button">✕ Close</button>
   <img id="lbImg" src="" alt="">
@@ -218,7 +211,6 @@ const lbDesc = document.getElementById('lbDesc');
 const lbDownload = document.getElementById('lbDownload');
 let currentIndex = 0;
 
-// Category Filtering
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
@@ -234,7 +226,6 @@ filterBtns.forEach(btn => {
   });
 });
 
-// Open Lightbox
 function openLightbox(index) {
   currentIndex = index;
   const card = cards[currentIndex];
