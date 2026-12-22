@@ -117,6 +117,10 @@ body.light-theme footer {
 <nav>
   <div class="logo">PRIYARANJAN <span>PHOTOGRAPHY.</span></div>
   <div><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+
+  <button id="themeToggle" type="button">
+  🌙 Dark / ☀️ Light
+</button>
 </nav>
 
 <header class="hero">
@@ -279,6 +283,39 @@ document.getElementById('closeLb').onclick = () => lb.classList.remove('open');
 document.getElementById('prevLb').onclick = () => openLightbox((currentIndex - 1 + cards.length) % cards.length);
 document.getElementById('nextLb').onclick = () => openLightbox((currentIndex + 1) % cards.length);
 lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+
+// DARK / LIGHT MODE
+const themeToggle = document.getElementById('themeToggle');
+
+const savedTheme = localStorage.getItem('photography-theme');
+
+if (savedTheme === 'light') {
+  document.body.classList.add('light-theme');
+}
+
+function updateThemeButton() {
+  if (document.body.classList.contains('light-theme')) {
+    themeToggle.textContent = '🌙 Dark Mode';
+  } else {
+    themeToggle.textContent = '☀️ Light Mode';
+  }
+}
+
+if (themeToggle) {
+  updateThemeButton();
+
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+
+    const currentTheme = document.body.classList.contains('light-theme')
+      ? 'light'
+      : 'dark';
+
+    localStorage.setItem('photography-theme', currentTheme);
+    updateThemeButton();
+  });
+}
+
 </script>
 
 </body>
