@@ -110,6 +110,45 @@ body.light-theme .photo-card {
 body.light-theme footer {
   border-color: #cccccc;
 }
+  
+/* ADVANCED PHOTO SEARCH */
+.search-box {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin: 25px auto;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: 1px solid #b7f3d0;
+  background: #101722;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #b7f3d0;
+}
+
+.search-box button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #b7f3d0;
+  color: #07120e;
+  font-weight: bold;
+}
+
+body.light-theme .search-box input {
+  background: #ffffff;
+  color: #17231f;
+}
+
 </style>
 </head>
 <body>
@@ -141,6 +180,16 @@ body.light-theme footer {
     </div>
     <p class="muted">Category chunein ya kisi bhi photo par tap karke Full Screen mein dekhein aur download karein.</p>
   </div>
+
+<div class="search-box">
+  <input
+    type="search"
+    id="photoSearch"
+    placeholder="🔍 Search your photos..."
+    autocomplete="off"
+  >
+  <button type="button" id="clearSearch">Clear</button>
+</div>
 
   <div class="filters">
     <button class="filter-btn active" data-filter="all">All</button>
@@ -315,6 +364,39 @@ if (themeToggle) {
     updateThemeButton();
   });
 }
+
+  
+// ADVANCED PHOTO SEARCH
+const photoSearch = document.getElementById('photoSearch');
+const clearSearch = document.getElementById('clearSearch');
+const photoCards = document.querySelectorAll('.photo-card');
+
+photoSearch.addEventListener('input', function () {
+  const searchText = this.value.toLowerCase().trim();
+
+  photoCards.forEach(card => {
+    const title = card.dataset.title || '';
+    const category = card.dataset.category || '';
+    const description = card.dataset.desc || '';
+
+    const content = (
+      title + ' ' + category + ' ' + description
+    ).toLowerCase();
+
+    card.classList.toggle(
+      'hide',
+      !content.includes(searchText)
+    );
+  });
+});
+
+clearSearch.addEventListener('click', function () {
+  photoSearch.value = '';
+
+  photoCards.forEach(card => {
+    card.classList.remove('hide');
+  });
+});
 
 </script>
 
